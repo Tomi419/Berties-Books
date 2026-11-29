@@ -5,18 +5,22 @@ var bodyParser= require ('body-parser')
 
 // Create the express application object
 const app = express()
-const port = 8000
+const port = process.env.PORT || 8000
 const mysql = require('mysql');
-// Define the database connection
-const db = mysql.createConnection ({ host: 'localhost',
-user: 'appuser',
-password: 'app2027',
-database: 'myBookshop' });
-// Connect to the database
+
+// Connection settings come from the environment; see README.md.
+const db = mysql.createConnection({
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'appuser',
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME || 'myBookshop',
+});
 db.connect((err) => {
     if (err) {
-throw err; }
-console.log('Connected to database'); });
+        throw err;
+    }
+    console.log('Connected to database');
+});
 global.db = db;
 app.use(bodyParser.urlencoded({ extended: true }))
 
@@ -38,7 +42,7 @@ app.engine('html', ejs.renderFile);
 var shopData = {shopName: "Bertie's Books"}
 
 // Requires the main.js file inside the routes folder passing in the Express app and data as arguments.  All the routes will go in this file
-require("./routes/main")(app, shopData);
+require("./routes/main")(app, shopData, db);
 
 // Start the web app listening
 app.listen(port, () => console.log(`Example app listening on port ${port}!`))
