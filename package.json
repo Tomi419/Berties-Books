@@ -1,9 +1,10 @@
 {
-  "name": "03.1.a-lab2",
+  "name": "bertie-books",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "test": "node --test tests/*.test.js"
   },
   "author": "",
   "license": "ISC",
@@ -23,5 +24,5 @@
   },
   "homepage": "https://github.com/lewfer/gs-dwa-lab-3.1#readme",
   "devDependencies": {},
-  "description": ""
+  "description": "Bertie's Books: an Express, EJS and MySQL bookshop (Goldsmiths Dynamic Web Applications lab)"
 }
