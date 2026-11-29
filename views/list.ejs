@@ -1,13 +1,20 @@
 <!doctype html>
 <html>
   <head>
-    <title><%=shopName%></title>
+    <title><%= shopName %></title>
     <link rel="stylesheet"  type="text/css" href="main.css" />
   </head>
   <body>
-    <h1>Here are the books that we sell:</h1>
-     
-        
-     
+    <h1><%= heading %></h1>
+    <% if (availableBooks.length === 0) { %>
+      <p>No books found.</p>
+    <% } else { %>
+      <ul>
+        <% availableBooks.forEach(function (book) { %>
+          <li><%= book.name %>: £<%= Number(book.price).toFixed(2) %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <p><a href="/">Back to <%= shopName %></a></p>
   </body>
 </html>
